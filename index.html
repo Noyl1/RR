@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:"Nunito",sans-serif;
+background:#fde6ec;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* 💗 HEARTS BACKGROUND */
+.heart{
+position:fixed;
+width:14px;height:14px;
+background:#ffb3c1;
+transform:rotate(45deg);
+opacity:.7;
+animation:float 14s linear infinite;
+}
+.heart:before,.heart:after{
+content:"";
+position:absolute;
+width:14px;height:14px;
+background:#ffb3c1;
+border-radius:50%;
+}
+.heart:before{top:-7px;}
+.heart:after{left:-7px;}
+@keyframes float{
+from{transform:translateY(110vh) rotate(45deg);}
+to{transform:translateY(-10vh) rotate(45deg);}
+}
+
+/* 💗 CARD */
+.card{
+width:min(92vw,760px);
+background:#fff7fa;
+border-radius:25px;
+padding:30px;
+text-align:center;
+box-shadow:0 20px 45px rgba(0,0,0,0.12);
+z-index:3;
+position:relative;
+}
+
+/* 💗 TEXT */
+#typedText{
+color:#6b4a4a;
+font-size:22px;
+min-height:150px;
+line-height:1.7;
+font-weight:700;
+}
+
+/* 💗 BUTTON */
+button{
+padding:12px 26px;
+margin:10px;
+border:none;
+border-radius:999px;
+background:#ff9fb2;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* 🐱 FLOATING STICKERS */
+.sticker{
+position:fixed;
+width:90px;
+opacity:.9;
+animation:drift 18s linear infinite alternate;
+}
+@keyframes drift{
+0%{transform:translate(0,0);}
+50%{transform:translate(40px,-40px);}
+100%{transform:translate(-20px,40px);}
+}
+
+/* 🖼️ SCRAPBOOK */
+#images{display:none;margin-top:20px;}
+.scrapbook{
+position:relative;
+height:260px;
+}
+
+.photo{
+position:absolute;
+width:120px;
+border-radius:12px;
+padding:6px;
+background:white;
+box-shadow:0 8px 20px rgba(0,0,0,0.18);
+cursor:pointer;
+transition:.3s;
+}
+
+/* collage layout */
+.p1{top:20px;left:30px;transform:rotate(-8deg);}
+.p2{top:120px;left:200px;transform:rotate(6deg);}
+.p3{top:30px;right:80px;transform:rotate(-4deg);}
+.p4{bottom:20px;left:120px;transform:rotate(9deg);}
+.p5{bottom:40px;right:120px;transform:rotate(-10deg);}
+
+/* drifting after leaving photo section */
+.driftPic{
+animation:slowDrift 40s linear infinite alternate;
+position:fixed!important;
+}
+@keyframes slowDrift{
+0%{transform:translate(0,0);}
+25%{transform:translate(60px,20px);}
+50%{transform:translate(-40px,40px);}
+75%{transform:translate(30px,-30px);}
+100%{transform:translate(-20px,-20px);}
+}
+
+/* popup */
+.popup{
+position:fixed;
+top:50%;left:50%;
+transform:translate(-50%,-50%);
+max-width:70vw;
+z-index:10;
+border-radius:12px;
+box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+  
+
+@keyframes pop{
+from{transform:translate(-50%,-50%) scale(0);}
+to{transform:translate(-50%,-50%) scale(1);}
+}
+
+#choices{display:none;}
+
+</style>
+</head>
+
+<body>
+
+<!-- hearts -->
+<div class="heart" style="left:10%"></div>
+<div class="heart" style="left:30%"></div>
+<div class="heart" style="left:50%"></div>
+<div class="heart" style="left:70%"></div>
+<div class="heart" style="left:90%"></div>
+
+<!-- cat dog stickers -->
+<img src="cat1.jpg" class="sticker" style="top:40px;left:40px;">
+<img src="cat2.jpg" class="sticker" style="bottom:40px;right:40px;">
+<img src="dog.jpg" class="sticker" style="bottom:100px;left:80px;">
+
+<div class="card">
+
+<h2 id="typedText"></h2>
+
+<button id="playBtn">▶ play music</button><br>
+<button id="backBtn">back</button>
+<button id="nextBtn">press me</button>
+
+<div id="images">
+
+<p id="imgText">
+haha i found these really cute so i added them here.<br>
+press on each photo 🧸
+</p>
+
+<div class="scrapbook" id="scrap">
+<img src="ruhe1.jpeg" class="photo p1">
+<img src="ruhe2.jpeg" class="photo p2">
+<img src="ruhe3.jpeg" class="photo p3">
+<img src="ruhe4.jpeg" class="photo p4">
+<img src="ruhe5.jpeg" class="photo p5">
+</div>
+
+</div>
+
+<div id="choices">
+<button onclick="yesClicked()">surely yes</button>
+<button onclick="yesClicked()">HELL YEAH</button>
+</div>
+
+</div>
+
+<audio id="song" src="song.mp3"></audio>
+
+<script>
+
+const messages=[
+"Hi ruhee, I know we dont talk much these days because you are busy with exams, I wish you a very goodluck. I know you will do well. and I wouldnt want to disturb you, but I made a little something during my free time because I missed you a lot.",
+"To be honest, I thought you werent really interested in me and thought it was just a fling at first, but those nightly calls really changed everything, you are just adorable.",
+"That day when we met was very funny if i think about it,  you looked so shy, and I was stunned because I knew you were pretty, but you looked better in real. The way you told me about stuff, the way you talk, i enjoy it.",
+"I know we had some fights, Im sorry for that especially the other day because of the misunderstanding, dont hate me too much cos of that im genuinely sorry.Its all fine now tho hopefully.",
+"I know its a little tough because Im studying in a different state, but hey, I look forward to coming back to delhi because you are there.",
+"I know you are hardworking, keep going, but dont push yourself to the point you get exhausted, you get sick so often, take are you dumbass okay?",
+"I know its hard for you to text me all the time especially rn cause your parents are also strict, but I wish just a little bit more wouldnt hurt yeah?, ",
+"And i dont do this usually because its so cheesy but eh i dont care now, will you be my valentine ruheen?"
+];
+
+let index=0,charIndex=0,typing=false,yesStage=0;
+
+const textEl=document.getElementById("typedText");
+
+function typeText(){
+if(charIndex<messages[index].length){
+textEl.innerHTML+=messages[index].charAt(charIndex);
+charIndex++;setTimeout(typeText,18);
+}else typing=false;
+}
+
+document.querySelectorAll(".photo").forEach(img=>{
+img.onclick=function(){
+let pop=this.cloneNode();
+pop.className="popup";
+document.body.appendChild(pop);
+pop.onclick=()=>pop.remove();
+};
+});
+
+document.getElementById("nextBtn").onclick=function(){
+
+if(yesStage>0){
+yesStage++;
+
+/* 💬 second last message */
+if(yesStage==2){
+textEl.innerHTML="anyways i didnt wanna make this too long but i love you ruheen hope you liked this and a very happy valentines my cutie.";
+return;
+}
+
+/* 💥 FINAL EXPLOSION + BIG HEART */
+if(yesStage==3){
+
+/* explosion particles */
+for(let i=0;i<30;i++){
+let boom=document.createElement("div");
+boom.style.position="fixed";
+boom.style.width="12px";
+boom.style.height="12px";
+boom.style.background="#fff";
+boom.style.borderRadius="50%";
+boom.style.left=Math.random()*100+"vw";
+boom.style.top=Math.random()*100+"vh";
+boom.style.transition="1s";
+document.body.appendChild(boom);
+
+setTimeout(()=>{
+boom.style.transform="scale(6)";
+boom.style.opacity="0";
+},10);
+
+setTimeout(()=>boom.remove(),1000);
+}
+
+/* fade card away */
+document.querySelector(".card").style.transition="1s";
+document.querySelector(".card").style.opacity="0";
+
+/* BIG HEART + END BUTTON */
+setTimeout(()=>{
+let heart=document.createElement("div");
+heart.innerHTML="💗";
+heart.style.position="fixed";
+heart.style.top="50%";
+heart.style.left="50%";
+heart.style.transform="translate(-50%,-50%)";
+heart.style.fontSize="150px";
+heart.style.zIndex="20";
+heart.style.animation="pop 1s ease";
+document.body.appendChild(heart);
+
+let endBtn=document.createElement("button");
+endBtn.innerText="end";
+endBtn.style.position="fixed";
+endBtn.style.top="70%";
+endBtn.style.left="50%";
+endBtn.style.transform="translateX(-50%)";
+endBtn.style.zIndex="20";
+document.body.appendChild(endBtn);
+
+},900);
+
+return;
+}
+}
+
+
+if(typing)return;
+
+if(index===0)document.getElementById("images").style.display="block";
+
+if(index===1){
+document.getElementById("imgText").style.display="none";
+document.querySelectorAll(".photo").forEach(p=>p.classList.add("driftPic"));
+}
+
+index++;
+charIndex=0;
+textEl.innerHTML="";
+
+if(index<messages.length){
+typing=true;
+typeText();
+}else{
+document.getElementById("choices").style.display="block";
+this.style.display="none";
+}
+};
+
+document.getElementById("backBtn").onclick=function(){
+if(index>0){
+index--;
+charIndex=0;
+textEl.innerHTML="";
+typing=true;
+typeText();
+}
+};
+
+document.getElementById("playBtn").onclick=function(){
+document.getElementById("song").play();
+};
+
+function yesClicked(){
+yesStage=1;
+textEl.innerHTML="thank you… you didnt really have a choice but to say yes lol 💖";
+document.getElementById("choices").style.display="none";
+document.getElementById("nextBtn").style.display="inline-block";
+}
+
+typing=true;
+typeText();
+
+</script>
+</body>
+</html>
